@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebNN ML Lab — On-device neural networks in the browser</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>WebNN ML Lab</h1>
+  <p class="subtitle" data-i18n="subtitle"></p>
+  <div class="badges">
+    <span id="webnnBadge" class="badge muted">WebNN: …</span>
+    <span id="trainedBadge" class="badge muted">Not trained yet</span>
+    <button id="langToggle" class="btn small">日本語</button>
+  </div>
+  <p id="webnnNote" class="note"></p>
+</header>
+
+<main>
+  <section class="card">
+    <h2 data-i18n="dataset">Dataset</h2>
+    <div class="controls">
+      <label><span data-i18n="dataset">Dataset</span>
+        <select id="dataset">
+          <option value="rings">Concentric rings (classification)</option>
+          <option value="sine">Sine surface (regression)</option>
+          <option value="xor">XOR (classification)</option>
+        </select>
+      </label>
+      <label><span data-i18n="hidden">Hidden units</span>
+        <select id="hidden">
+          <option value="4">4</option>
+          <option value="8" selected>8</option>
+          <option value="16">16</option>
+        </select>
+      </label>
+      <label><span data-i18n="epochs">Epochs</span>
+        <input id="epochs" type="number" value="1500" min="100" max="10000" step="100">
+      </label>
+      <label><span data-i18n="lr">Learning rate</span>
+        <input id="lr" type="number" value="0.5" min="0.01" max="2" step="0.05">
+      </label>
+      <button id="trainBtn" class="btn primary" data-i18n="train">Train model</button>
+    </div>
+    <p id="trainStatus" class="status"></p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2 data-i18n="lossTitle">Training loss</h2>
+      <canvas id="lossChart" width="520" height="220"></canvas>
+    </div>
+    <div class="card">
+      <h2 data-i18n="heatmapTitle">Learned surface</h2>
+      <canvas id="heatmap" width="520" height="360"></canvas>
+      <p id="predOut" class="status" data-i18n="heatmapHint">Click the heatmap to predict a point.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="benchmarkTitle">Benchmark (512 points × 20 runs)</h2>
+    <button id="compareBtn" class="btn primary" data-i18n="compare">Compare engines (JS vs WebNN)</button>
+    <table>
+      <thead><tr>
+        <th data-i18n="metric">Engine</th>
+        <th data-i18n="msPer">ms / inference</th>
+        <th data-i18n="speedup">Speedup</th>
+        <th data-i18n="maxDiff">Max |JS − WebNN|</th>
+      </tr></thead>
+      <tbody id="benchBody"></tbody>
+    </table>
+    <p id="benchResult" class="status"></p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2 data-i18n="inspectorTitle">Model inspector</h2>
+      <div id="inspector" class="mono"></div>
+      <div class="controls">
+        <button id="exportBtn" class="btn" data-i18n="exportBtn">Export model JSON</button>
+        <label class="btn file-btn"><span data-i18n="importBtn">Import model JSON</span>
+          <input id="importFile" type="file" accept="application/json" hidden>
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="howTitle">How it works</h2>
+      <p data-i18n="howBody"></p>
+      <p class="note" data-i18n="fallbackNote"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>WebNN ML Lab — MIT License. No server, no uploads, no downloads. Works offline; WebNN needs Chrome 138+ in a secure context.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
